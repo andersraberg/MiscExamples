@@ -1,0 +1,13 @@
+def dataZip = tasks.register("dataZip", Zip) {
+    from(layout.projectDirectory.dir("data"))
+}
+
+configurations {
+    myData
+}
+
+artifacts {
+    myData(dataZip)
+}
+
+configurations.remove(configurations.named("archives"))
