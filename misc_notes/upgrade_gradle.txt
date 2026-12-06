@@ -1,0 +1,20 @@
+If you manually update gradle-wrapper.properties to point to your Artifactory distribution, you can use the following procedure.
+
+1. Update gradle-wrapper.properties manually
+   For example:
+   distributionUrl=https\://artifactory.example.com/gradle/gradle-9.9-bin.zip
+
+2. Run the wrapper task twice
+   ./gradlew wrapper
+   ./gradlew wrapper
+
+Important: The first invocation uses the new Gradle distribution specified in gradle-wrapper.properties.
+The wrapper task then updates the wrapper files using that Gradle version.
+
+The second invocation ensures that all wrapper components are up to date.
+3. Commit the wrapper files
+   Commit all four files:
+   - gradle/wrapper/gradle-wrapper.properties
+   - gradle/wrapper/gradle-wrapper.jar
+   - gradlew
+   - gradlew.bat
