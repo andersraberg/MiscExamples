@@ -1,0 +1,37 @@
+plugins {
+    id 'java'
+    id("com.netflix.nebula.ospackage") version "13.0.2"
+    id 'distribution'
+}
+
+configurations {
+    myFiles
+    optionalFiles
+}
+
+dependencies {
+    optionalFiles files(layout.projectDirectory.file("test1.txt"))
+    optionalFiles files(layout.projectDirectory.file("test2.txt"))
+    optionalFiles files(layout.projectDirectory.file("test3.txt"))
+    myFiles configurations.optionalFiles.incoming.artifactView { lenient true }.files
+}
+
+dependencies {
+    runtimeOnly project(path: ':jacorb-test-application', configuration: 'archives')
+}
+
+tasks.register('myRpm', Rpm) {
+    packageName = 'myapp'
+    version = project.version
+    release = '1'
+
+    into '/opt/myapp'
+
+    from(configurations.runtimeClasspath) {
+        into 'lib'
+    }
+
+    from(configurations.myFiles) {
+        into 'optional'
+    }
+}
