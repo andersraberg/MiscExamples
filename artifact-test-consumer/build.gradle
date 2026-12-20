@@ -1,3 +1,5 @@
+import javax.inject.Inject
+
 configurations {
     incoming
 }
@@ -6,19 +8,29 @@ dependencies {
     incoming(project(path: ":artifact-test-producer", configuration: "myData"))
 }
 
-def taskProvider = tasks.register("dataUnzip") {
-    inputs.files(configurations.incoming)
-    doLast {
-        configurations.incoming.files.each {
-            if (it.name.endsWith(".zip")) {
-                zipTree(it).files.each {
-                    println(it)
+def incomingFiles = configurations.incoming
+
+def taskProvider = tasks.register("dataUnzip", DataUnzip)
+
+abstract class DataUnzip extends DefaultTask {
+
+    @Inject
+    abstract ArchiveOperations getArchiveOperations()
+
+    @InputFiles
+    abstract ConfigurableFileCollection getInputFiles()
+
+    @TaskAction
+    void unzip() {
+        inputFiles.files.each { file ->
+            if (file.name.endsWith(".zip")) {
+                getArchiveOperations().zipTree(file).files.each {
+                    println it
                 }
             }
         }
     }
 }
-
 tasks.build.dependsOn(taskProvider)
 
 
