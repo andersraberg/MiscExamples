@@ -8,14 +8,14 @@ subprojects {
     apply plugin: 'java'
     apply plugin: 'jacoco'
     apply plugin: 'maven-publish'
-    
+
     repositories {
         mavenCentral()
     }
 
     java {
         toolchain {
-            languageVersion = JavaLanguageVersion.of(21)
+            languageVersion = JavaLanguageVersion.of(25)
         }
     }
 
@@ -31,7 +31,7 @@ subprojects {
         }
 
 //        sourceDirectories.setFrom files(sourceSets.main.allSource.srcDirs)
-    } 
+    }
 }
 
 

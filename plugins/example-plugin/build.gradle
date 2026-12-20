@@ -4,16 +4,16 @@ plugins {
 }
 
 dependencies {
-    testImplementation pluginLibs.junitJupiterApi
-    testRuntimeOnly pluginLibs.junitJupiterEngine
-    testRuntimeOnly pluginLibs.junitPlatformLauncher
+    testImplementation libs.junitJupiterApi
+    testRuntimeOnly libs.junitJupiterEngine
+    testRuntimeOnly libs.junitPlatformLauncher
 }
 
 gradlePlugin {
     plugins {
         examplePlugin {
-            id = 'org.example.examplePlugin'
-            implementationClass = 'org.example.ExamplePlugin'
+            id = 'se.anders_raberg.gradle.plugins.examplePlugin'
+            implementationClass = 'se.anders_raberg.gradle.plugins.ExamplePlugin'
         }
 
         listDependencies {

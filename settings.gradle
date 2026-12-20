@@ -4,8 +4,17 @@ pluginManagement {
 
 plugins {
     id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
-    id 'com.gradle.develocity' version '3.18.1'
-    id 'com.autonomousapps.build-health' version '2.19.0'
+    id 'com.gradle.develocity' version '4.6.2'
+    id 'com.autonomousapps.build-health' version '3.21.0'
+}
+
+
+dependencyResolutionManagement {
+    versionCatalogs {
+        create("libs") {
+            from(files("../common-catalog/gradle/libs.versions.toml"))
+        }
+    }
 }
 
 develocity {
@@ -16,23 +25,24 @@ develocity {
     }
 }
 
-rootProject.name = "misc-examples"
-
 include 'gson-test'
 include 'queue-test'
 include 'table-test'
 include 'tree-test'
-//include 'grpc'
+include 'grpc'
 include 'jacorb-test'
 include 'jacorb-test-application'
+include 'jacorb-test-package'
 include 'junit-test'
 include 'sudoku'
 include 'java2d-test'
 include 'swing-test'
 include 'socket-example'
-include 'example-plugin-test'
 include 'jfreechart-example'
 include 'html-test'
 include 'rest-example'
 include 'git-info'
 include 'properties-test'
+include 'artifact-test-producer'
+include 'artifact-test-consumer'
+include 'gatherer-test'

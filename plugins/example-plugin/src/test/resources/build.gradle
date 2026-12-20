@@ -2,7 +2,7 @@
 
 
 plugins { 
-    id('org.example.examplePlugin') 
+    id('se.anders_raberg.gradle.plugins.examplePlugin')
 } 
 
 example { 

@@ -1,3 +1,5 @@
+import org.example.ListTask
+
 plugins {
     id 'java'
     id 'org.example.examplePlugin'
@@ -28,6 +30,19 @@ mixedcopy {
 
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
+        languageVersion = JavaLanguageVersion.of(25)
     }
 }
+
+def example = extensions.getByName("example")
+tasks.register('showFiles') {
+    doLast {
+        example.files2.each {
+            println it
+        }
+    }
+}
+
+//project.getTasks().register("listFiles", ListTask.class, task -> {
+//    task.getFiles().set(project.getConfigurations().getByName("exampleConfig"));
+//});

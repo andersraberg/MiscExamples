@@ -14,5 +14,10 @@ class MixedCopyPlugin implements Plugin<Project> {
             task.getOutputDir().set(extension.getOutputDir());
         });
 
+        project.getTasks().register("runScript", RunScriptTask.class, task -> {
+            task.getArg().set("Hello");
+            task.getOutputDir().set(project.getLayout().getBuildDirectory().dir("scriptOutput"));
+        });
+
     }
 }

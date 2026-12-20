@@ -1,6 +1,5 @@
 package se.anders_raberg.grpc;
 
-
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -15,12 +14,11 @@ public class HelloWorldClient {
     private static final Logger logger = Logger.getLogger(HelloWorldClient.class.getName());
 
     private final ManagedChannel channel;
-    private GreeterGrpc.GreeterBlockingStub blockingStub;
+    private final GreeterGrpc.GreeterBlockingStub blockingStub;
 
     public HelloWorldClient(String hostname, int port) {
-        channel = ManagedChannelBuilder.forAddress(hostname, port)
-                .usePlaintext(true)
-                .build();
+        channel = ManagedChannelBuilder.forAddress(hostname, port).usePlaintext().build();
+
         blockingStub = GreeterGrpc.newBlockingStub(channel);
     }
 
@@ -35,18 +33,6 @@ public class HelloWorldClient {
             logger.info("Response: " + response.getMessage());
         } catch (RuntimeException e) {
             logger.log(Level.WARNING, "Request to grpc server failed", e);
-        }
-    }
-
-
-    public static void main(String[] args) throws Exception {
-        HelloWorldClient client = new HelloWorldClient(args[0], 42420);
-        String name = args[1];
-
-        try {
-            client.greet(name);
-        } finally {
-            client.shutdown();
         }
     }
 }
