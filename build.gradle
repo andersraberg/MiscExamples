@@ -1,6 +1,6 @@
 plugins {
    id 'java'
-   id "org.sonarqube" version "7.2.2.6593"
+   alias(libs.plugins.sonarqube)
 }
 
 subprojects {

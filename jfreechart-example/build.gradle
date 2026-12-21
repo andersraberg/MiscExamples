@@ -7,7 +7,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'org.jfree:jfreechart:1.5.3'
+    implementation libs.jfreechart
 }
 
 application {
