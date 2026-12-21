@@ -1,8 +1,5 @@
-import org.example.ListTask
-
 plugins {
     id 'java'
-    id 'org.example.examplePlugin'
     id 'se.anders_raberg.gradle.plugins.list-dependencies'
     id 'se.anders_raberg.gradle.plugins.mixed-copy'
 }
@@ -16,13 +13,6 @@ dependencies {
     
 }
 
-example {
-    files = files("one.txt", "two.txt")
-    outputDir = file("${buildDir}/OUT")
-}
-
-build.dependsOn exampleTask
-
 mixedcopy {
     files = fileTree("alpha")
     outputDir = file("${buildDir}/OUT2")
@@ -34,7 +24,6 @@ java {
     }
 }
 
-def example = extensions.getByName("example")
 tasks.register('showFiles') {
     doLast {
         example.files2.each {
@@ -42,7 +31,3 @@ tasks.register('showFiles') {
         }
     }
 }
-
-//project.getTasks().register("listFiles", ListTask.class, task -> {
-//    task.getFiles().set(project.getConfigurations().getByName("exampleConfig"));
-//});
