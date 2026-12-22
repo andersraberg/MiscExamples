@@ -19,7 +19,7 @@ public class DatagramSender {
 //                socket.send(p2);
             }
             long timeStop = System.currentTimeMillis();
-            
+
             System.out.println("Time: " + (timeStop - timeStart));
         }
     }

@@ -11,12 +11,12 @@ import org.junit.jupiter.params.support.ParameterDeclarations;
 
 public class MyArgumentsProvider implements ArgumentsProvider {
 
-	@Override
-	public Stream<? extends Arguments> provideArguments(ParameterDeclarations declarations,ExtensionContext context) {
-		return Stream.of( //
-				arguments(1, 1), //
-				arguments(2, 4), //
-				arguments(3, 9), //
-				arguments(12, 144));
-	}
+    @Override
+    public Stream<? extends Arguments> provideArguments(ParameterDeclarations declarations, ExtensionContext context) {
+        return Stream.of( //
+                arguments(1, 1), //
+                arguments(2, 4), //
+                arguments(3, 9), //
+                arguments(12, 144));
+    }
 }

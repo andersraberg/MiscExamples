@@ -1,4 +1,5 @@
 package se.anders_raberg.queue_test;
+
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.BlockingQueue;

@@ -60,7 +60,7 @@ class SocketExampleTest {
 //        captor.getValue().run();
 //        captor.getValue().run();
 //        
-        
+
         ScheduledExecutorService executorService = mock(ScheduledExecutorService.class);
 
         // Create a completed future with a result of "done"
@@ -70,7 +70,8 @@ class SocketExampleTest {
         ScheduledFuture<Void> scheduledFuture = mock(ScheduledFuture.class);
 //        when(scheduledFuture.get()).thenReturn(null);
 
-        // When scheduleAtFixedRate() is called on the executorService with any arguments, return the completed ScheduledFuture
+        // When scheduleAtFixedRate() is called on the executorService with any
+        // arguments, return the completed ScheduledFuture
 //        when(executorService.scheduleAtFixedRate(any(Runnable.class), anyLong(), anyLong(), any(TimeUnit.class))).thenReturn(scheduledFuture);
 
         // Use the executorService in your test code

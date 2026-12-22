@@ -7,7 +7,6 @@ import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-
 class FlakynessTest {
 
     private final Random _rnd = new Random();

@@ -4,8 +4,7 @@ public class Apa {
 
     public static void main(String[] args) {
         // TODO Auto-generated method stub
-        
-        
+
         String msg = """
                 apa {
                     a : 1
@@ -16,8 +15,7 @@ public class Apa {
                     }
                 }
                 """;
-        
-        
+
         System.out.println(msg);
     }
 
