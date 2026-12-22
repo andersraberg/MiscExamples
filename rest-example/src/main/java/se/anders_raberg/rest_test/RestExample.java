@@ -18,7 +18,7 @@ public class RestExample {
     private static final int PORT = 8090;
     private static final String BASE_URL = "http://localhost:" + PORT + "/api/hello/xxxxx";
 
-    public static void main(String[] args) throws IOException, InterruptedException {
+    static void main(String[] args) throws IOException, InterruptedException {
         if ("client".equals(args[0])) {
             HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
             sendGetRequest(client);

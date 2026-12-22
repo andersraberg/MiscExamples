@@ -20,14 +20,7 @@ public class GsonTest {
     private interface Alpha {
     }
 
-    private static class Beta implements Alpha {
-        private final Integer _x;
-        private final Double _y;
-
-        public Beta(Integer x, Double y) {
-            _x = x;
-            _y = y;
-        }
+    private record Beta(Integer _x, Double _y) implements Alpha {
 
         @Override
         public String toString() {
@@ -36,14 +29,7 @@ public class GsonTest {
 
     }
 
-    private static class Gamma implements Alpha {
-        private final Boolean _b;
-        private final Double _y;
-
-        public Gamma(Boolean b, Double y) {
-            _b = b;
-            _y = y;
-        }
+    private record Gamma(Boolean _b, Double _y) implements Alpha {
 
         @Override
         public String toString() {
@@ -95,12 +81,12 @@ public class GsonTest {
 
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         GsonBuilder gsonBuilder = new GsonBuilder();
         gsonBuilder.registerTypeAdapter(Alpha.class, new AlphaAdapter());
         Gson gson = gsonBuilder.create();
 
-        String json = gson.toJson(new Wrapper((Alpha) new Beta(42, 3.141592), new Gamma(true, 2.71)));
+        String json = gson.toJson(new Wrapper(new Beta(42, 3.141592), new Gamma(true, 2.71)));
         System.out.println(json);
 
         Wrapper fromJson = gson.fromJson(json, Wrapper.class);

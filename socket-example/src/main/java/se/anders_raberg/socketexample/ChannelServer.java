@@ -10,7 +10,7 @@ import java.util.logging.Logger;
 public class ChannelServer {
     private static final Logger LOGGER = Logger.getLogger(ChannelServer.class.getName());
 
-    public static void main(String[] args) throws IOException {
+    static void main(String[] args) throws IOException {
         try (DatagramChannel channel = DatagramChannel.open()) {
             channel.bind(new InetSocketAddress(12345));
             ByteBuffer buffer = ByteBuffer.allocate(1024);

@@ -10,7 +10,7 @@ import com.sun.net.httpserver.HttpsConfigurator;
 import com.sun.net.httpserver.HttpsServer;
 
 public class HttpsDoubleServer {
-    public static void main(String[] args) throws Exception {
+    static void main(String[] args) throws Exception {
         char[] passphrase = "changeit".toCharArray();
         KeyStore ks = KeyStore.getInstance("JKS");
         ks.load(HttpsDoubleServer.class.getResourceAsStream("/server.keystore"), passphrase);

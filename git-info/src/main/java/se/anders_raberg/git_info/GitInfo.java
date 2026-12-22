@@ -13,7 +13,7 @@ import org.eclipse.jgit.storage.file.FileRepositoryBuilder;
 
 public class GitInfo {
 
-    public static void main(String[] args) throws Exception {
+    static void main(String[] args) throws Exception {
         FileRepositoryBuilder builder = new FileRepositoryBuilder();
         Repository repository = builder.setGitDir(new File("/home/anders/git/MiscExamples/.git")).readEnvironment()
                 .findGitDir().build();

@@ -3,7 +3,7 @@ package se.anders_raberg.properties_test;
 import java.nio.file.Path;
 
 public class Dummy {
-    public static void main(String[] args) {
+    static void main(String[] args) {
 
         String path1 = "../workspace";
         String path2 = "/home/anders/tjipp";

@@ -24,8 +24,8 @@ class TrailingTrimPropertiesTest {
 
     /* @formatter:off */
     final String testFile = """
-            a = b       
-            c = d       
+            a = b
+            c = d
             x = y
             """;
     /* @formatter:on */

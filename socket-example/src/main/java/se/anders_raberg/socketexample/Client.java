@@ -7,7 +7,7 @@ import java.net.InetSocketAddress;
 
 public class Client {
 
-    public static void main(String[] args) throws IOException {
+    static void main(String[] args) throws IOException {
         DatagramSocket s = new DatagramSocket();
         Connection connection = new Connection(s);
         final byte[] buf = { 1, 2, 3 };

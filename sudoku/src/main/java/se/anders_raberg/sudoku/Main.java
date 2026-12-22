@@ -13,7 +13,7 @@ public class Main {
             { 4, 0, 2, 1, 0, 0, 0, 6, 3 }, //
             { 0, 0, 0, 0, 7, 0, 0, 0, 0 } };
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         System.out.println(Sudoku.toString(GRID));
         Sudoku solver = new Sudoku(GRID);
 

@@ -10,7 +10,7 @@ import com.sun.net.httpserver.HttpsConfigurator;
 import com.sun.net.httpserver.HttpsServer;
 
 public class HttpsDoubleServerPKCS12 {
-    public static void main(String[] args) throws Exception {
+    static void main(String[] args) throws Exception {
         char[] passphrase = "changeit".toCharArray();
         KeyStore ks = KeyStore.getInstance("PKCS12");
         ks.load(HttpsDoubleServerPKCS12.class.getResourceAsStream("/server.p12"), passphrase);

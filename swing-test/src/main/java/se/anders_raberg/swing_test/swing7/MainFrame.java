@@ -6,16 +6,13 @@ import javax.swing.JFrame;
 
 public class MainFrame extends JFrame {
     private static final long serialVersionUID = 1L;
-    private final TextPanel textPanel;
-    private final Toolbar toolbar;
-    private final ButtonPanel buttonPanel;
 
     public MainFrame() {
         super("Hello World");
         setLayout(new BorderLayout());
-        textPanel = new TextPanel();
-        toolbar = new Toolbar(textPanel::appendText);
-        buttonPanel = new ButtonPanel();
+        TextPanel textPanel = new TextPanel();
+        Toolbar toolbar = new Toolbar(textPanel::appendText);
+        ButtonPanel buttonPanel = new ButtonPanel();
         add(toolbar, BorderLayout.NORTH);
         add(textPanel, BorderLayout.CENTER);
         add(buttonPanel, BorderLayout.SOUTH);

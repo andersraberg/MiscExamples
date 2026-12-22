@@ -12,7 +12,7 @@ import com.sun.net.httpserver.HttpHandler;
 import com.sun.net.httpserver.HttpServer;
 
 public class InfoWebServer {
-    public static void main(String[] args) throws IOException {
+    static void main(String[] args) throws IOException {
         Map<String, Object> info3 = new HashMap<>();
         info3.put("Foxtrot", "1");
         info3.put("Golf", "2");

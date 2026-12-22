@@ -15,7 +15,7 @@ dependencies {
 
 mixedcopy {
     files = fileTree("alpha")
-    outputDir = file("${buildDir}/OUT2")
+    outputDir = file(layout.buildDirectory.file("OUT2").get())
 }
 
 java {

@@ -10,7 +10,7 @@ import java.util.List;
 public class DatagramChannelSender {
     private static final int INPUT_PORT = 11111;
 
-    public static void main(String[] args) throws IOException {
+    static void main(String[] args) throws IOException {
         List<SocketAddress> recepients = List.of( //
                 new InetSocketAddress("127.0.0.1", 12345), //
                 new InetSocketAddress("127.0.0.1", 12346));

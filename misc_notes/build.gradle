@@ -86,11 +86,11 @@ tasks.register("mergePropertiesTree2", MergePropertiesTreeTask2) {
 tasks.register("splitAndRename", Copy) {
 
       from("src/input") {
-          into("$buildDir/properties") {
+          into(layout.buildDirectory.dir("properties")) {
             include("**/*.properties")
         }
 
-        into("$buildDir/others") {
+        into(layout.buildDirectory.dir("others")) {
             exclude("**/*.properties")
         }
     }

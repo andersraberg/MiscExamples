@@ -38,12 +38,11 @@ class JacorbPluginTest {
     private static Path buildTempDir;
 
     private static Path idlDirOne;
-    private static Path idlDirTwo;
 
     @BeforeAll
     static void setupProject() throws IOException {
         idlDirOne = buildTempDir.resolve("one");
-        idlDirTwo = buildTempDir.resolve("two");
+        Path idlDirTwo = buildTempDir.resolve("two");
 
         Files.writeString(buildTempDir.resolve("build.gradle"), """
                 plugins {

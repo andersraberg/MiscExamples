@@ -28,7 +28,7 @@ public class App {
     private static final Logger LOGGER = Logger.getLogger(App.class.getName());
     private static final Random RND = new Random();
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             List<Double> data = createData();
             final AtomicInteger dataCounter2 = new AtomicInteger(0);

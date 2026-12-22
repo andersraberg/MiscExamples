@@ -33,9 +33,8 @@ public class MyTableTest {
     private static DefaultTableModel _tableModel;
     private static JTable _table;
     private static File _lastFile;
-    private static JSlider _slider;
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         JFrame frame = new JFrame("Table fun");
         _tableModel = new DefaultTableModel();
         _tableModel.setColumnIdentifiers(new String[] { "A", "B", "C", "D" });
@@ -65,7 +64,7 @@ public class MyTableTest {
         JLabel sliderLabel = new JLabel("Delay between rows [ms]", JLabel.CENTER);
         sliderLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
         topPanel.add(sliderLabel);
-        _slider = new JSlider(JSlider.HORIZONTAL, 0, 5000, 1000);
+        JSlider _slider = new JSlider(JSlider.HORIZONTAL, 0, 5000, 1000);
         _slider.setMajorTickSpacing(1000);
         _slider.setPaintTicks(true);
         _slider.setPaintLabels(true);
@@ -95,7 +94,7 @@ public class MyTableTest {
             _lastFile = fc.getSelectedFile();
             try {
                 List<List<String>> collect = Files.readAllLines(_lastFile.toPath()).stream()
-                        .map(s -> Arrays.asList(s.split(" "))).collect(Collectors.toList());
+                        .map(s -> Arrays.asList(s.split(" "))).toList();
                 _tableModel.setRowCount(0);
                 collect.forEach(r -> _tableModel.addRow(r.toArray(new String[0])));
             } catch (IOException e) {
@@ -135,9 +134,8 @@ public class MyTableTest {
     }
 
     private static void print() {
-        Arrays.stream(_table.getSelectedRows()).forEach(i -> {
-            System.out.println(i + " : " + _tableModel.getDataVector().get(i));
-        });
+        Arrays.stream(_table.getSelectedRows())
+                .forEach(i -> System.out.println(i + " : " + _tableModel.getDataVector().get(i)));
 
     }
 
@@ -147,7 +145,7 @@ public class MyTableTest {
             Collections.reverse(selectedRows);
         }
         selectedRows.forEach(i -> {
-            int endRow = Math.min(Math.max(i + step, 0), _tableModel.getRowCount() - 1);
+            int endRow = Math.clamp(i + step, 0, _tableModel.getRowCount() - 1);
             _tableModel.moveRow(i, i, endRow);
             _table.removeRowSelectionInterval(i, i);
             _table.addRowSelectionInterval(endRow, endRow);

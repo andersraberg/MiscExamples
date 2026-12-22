@@ -12,7 +12,7 @@ import javax.net.ssl.SSLContext;
 import javax.net.ssl.TrustManagerFactory;
 
 public class HttpsDoubleClientDirect {
-    public static void main(String[] args) throws Exception {
+    static void main(String[] args) throws Exception {
         CertificateFactory cf = CertificateFactory.getInstance("X.509");
         Certificate cert = cf.generateCertificate(HttpsDoubleClientDirect.class.getResourceAsStream("/server.crt"));
 

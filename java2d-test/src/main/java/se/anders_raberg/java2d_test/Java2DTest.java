@@ -27,7 +27,7 @@ public class Java2DTest extends JFrame {
         g2d.draw(new Line2D.Float(21.50f, 132.50f, 459.50f, 132.50f));
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             Java2DTest java2dTest = new Java2DTest();
             java2dTest.setEnabled(true);

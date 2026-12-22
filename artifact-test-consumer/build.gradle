@@ -8,8 +8,6 @@ dependencies {
     incoming(project(path: ":artifact-test-producer", configuration: "myData"))
 }
 
-def incomingFiles = configurations.incoming
-
 def taskProvider = tasks.register("dataUnzip", DataUnzip)
 
 abstract class DataUnzip extends DefaultTask {

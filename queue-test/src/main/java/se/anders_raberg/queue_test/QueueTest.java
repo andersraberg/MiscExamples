@@ -12,7 +12,7 @@ public class QueueTest {
     private static final BlockingQueue<Integer> QA = new LinkedBlockingQueue<>(1);
     private static final ExecutorService EXEC = Executors.newSingleThreadExecutor();
 
-    public static void main(String[] args) throws InterruptedException {
+    static void main(String[] args) throws InterruptedException {
 
         EXEC.submit(() -> {
             int counter = 0;

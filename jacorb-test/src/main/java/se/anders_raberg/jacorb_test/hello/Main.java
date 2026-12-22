@@ -1,7 +1,6 @@
 package se.anders_raberg.jacorb_test.hello;
 
 import java.io.BufferedReader;
-import java.io.File;
 import java.io.FileOutputStream;
 import java.io.FileReader;
 import java.io.PrintWriter;
@@ -20,7 +19,7 @@ public class Main {
     private static final Logger LOGGER = Logger.getLogger(Main.class.getName());
     private static ORB _orb;
 
-    public static void main(String[] args) throws Exception {
+    static void main(String[] args) throws Exception {
         _orb = ORB.init(args, null);
         if (args[1].equals("client")) {
             client(args);
@@ -30,7 +29,7 @@ public class Main {
     }
 
     public static void client(String[] args) {
-        try (BufferedReader br = new BufferedReader(new FileReader(new File(args[0])))) {
+        try (BufferedReader br = new BufferedReader(new FileReader(args[0]))) {
             org.omg.CORBA.Object obj = _orb.string_to_object(br.readLine());
             HelloWorld helloWorld = HelloWorldHelper.narrow(obj);
             LOGGER.info(() -> helloWorld.hello("Anders"));
@@ -48,7 +47,7 @@ public class Main {
         HelloWorldImpl helloWorldImpl = new HelloWorldImpl(stopped);
         org.omg.CORBA.Object o = poa.servant_to_reference(helloWorldImpl);
 
-        try (PrintWriter ps = new PrintWriter(new FileOutputStream(new File(args[0])))) {
+        try (PrintWriter ps = new PrintWriter(new FileOutputStream(args[0]))) {
             ps.println(_orb.object_to_string(o));
         }
 

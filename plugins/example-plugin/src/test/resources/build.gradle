@@ -6,6 +6,6 @@ plugins {
 } 
 
 example { 
-    files = files("a", "b") 
-    outputDir = file("${buildDir}")
+    files = files("a", "b")
+    outputDir = file(layout.buildDirectory)
  }

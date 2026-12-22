@@ -7,7 +7,7 @@ import java.net.InetSocketAddress;
 
 public class DatagramSender {
 
-    public static void main(String[] args) throws IOException, InterruptedException {
+    static void main(String[] args) throws IOException {
         try (DatagramSocket socket = new DatagramSocket()) {
             final byte[] buf2 = "hello world".getBytes();
             DatagramPacket p = new DatagramPacket(buf2, buf2.length, new InetSocketAddress("127.0.0.1", 12345));
