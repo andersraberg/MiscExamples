@@ -6,6 +6,7 @@ subprojects {
     apply plugin: 'eclipse'
     apply plugin: 'java'
     apply plugin: 'jacoco'
+
     repositories {
         mavenCentral()
     }
@@ -13,7 +14,7 @@ subprojects {
     java {
         toolchain {
             languageVersion = JavaLanguageVersion.of(25)
-	}
+        }
     }
 
     jacocoTestReport {
@@ -23,8 +24,7 @@ subprojects {
             csv.required = false
         }
 
-       // sourceDirectories.setFrom files("$projectDir/src/main/java")
-    } 
+    }
 }
 
 

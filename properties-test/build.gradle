@@ -3,14 +3,9 @@ plugins {
     id 'idea'
     id 'se.anders_raberg.gradle.plugins.propertiesValidation'
     id 'jacoco'
-    alias(libs.plugins.spotless)
 }
 
-spotless {
-    java {
-        eclipse().configFile(layout.projectDirectory.file("java-code-formatter.xml"))
-    }
-}
+
 
 
 group = 'se.anders-raberg.proptest'

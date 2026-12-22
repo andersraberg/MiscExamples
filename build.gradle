@@ -1,6 +1,7 @@
 plugins {
-   id 'java'
-   alias(libs.plugins.sonarqube)
+    id 'java'
+    alias(libs.plugins.sonarqube)
+    alias(libs.plugins.spotless)
 }
 
 subprojects {
@@ -8,10 +9,19 @@ subprojects {
     apply plugin: 'java'
     apply plugin: 'jacoco'
     apply plugin: 'maven-publish'
+    apply plugin: 'com.diffplug.spotless'
 
     repositories {
         mavenCentral()
     }
+
+    spotless {
+        java {
+            eclipse().configFile(rootProject.file("java-code-formatter.xml"))
+            targetExclude('**/build/**')
+        }
+    }
+
 
     java {
         toolchain {
