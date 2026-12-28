@@ -44,6 +44,7 @@ subprojects {
         idea {
             module {
                 generatedSourceDirs += file("$projectDir/build/generated")
+                generatedSourceDirs += file("$projectDir/build/generated/java")
             }
         }
     }
