@@ -96,7 +96,7 @@ tasks.register("splitAndRename", Copy) {
     }
 
     from("src/extra") {
-        into("$buildDir/extra") {
+        into(layout.buildDirectory.dir("extra")) {
             rename { String fileName ->
                 "${fileName}.new"
             }
