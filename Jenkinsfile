@@ -8,12 +8,12 @@ node {
     }
 
     stage('Build') {
-        sh './gradlew clean build -Pversion=$BUILD_NUMBER --profile --configuration-cache --build-cache'
+        sh './gradlew build --profile --configuration-cache --build-cache'
 	junit '**/build/test-results/test/*.xml'
     }
 
     stage('Code coverage') {
-        sh './gradlew jacocoTestReport -Pversion=$BUILD_NUMBER'
+        sh './gradlew jacocoTestReport --configuration-cache --build-cache'
 
         recordCoverage tools: [
             [parser: 'JACOCO', pattern: '**/build/reports/jacoco/test/jacocoTestReport.xml'] 
@@ -23,7 +23,7 @@ node {
 
     stage('Sonar') {
         withSonarQubeEnv() {
-            sh './gradlew sonar -Dsonar.projectKey=MiscExamples -Pversion=$BUILD_NUMBER --configuration-cache --build-cache'
+            sh './gradlew sonar -Dsonar.projectKey=MiscExamples --configuration-cache --build-cache'
         }
     }
 
