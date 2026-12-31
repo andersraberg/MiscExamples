@@ -16,8 +16,15 @@ dependencies {
     myFiles configurations.optionalFiles.incoming.artifactView { lenient true }.files
 }
 
+configurations {
+    appDistribution {
+        canBeConsumed = false
+        canBeResolved = true
+    }
+}
+
 dependencies {
-    runtimeOnly project(path: ':jacorb-test-application', configuration: 'archives')
+    appDistribution project(path: ':jacorb-test-application', configuration: 'appDistribution')
 }
 
 tasks.register('myRpm', Rpm) {
@@ -27,8 +34,8 @@ tasks.register('myRpm', Rpm) {
 
     into '/opt/myapp'
 
-    from(configurations.runtimeClasspath) {
-        into 'lib'
+    from(configurations.appDistribution) {
+        into 'apps'
     }
 
     from(configurations.myFiles) {
