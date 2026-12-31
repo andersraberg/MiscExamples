@@ -36,6 +36,11 @@ tasks.register('myRpm', Rpm) {
 
     from(configurations.appDistribution) {
         into 'apps'
+        eachFile { FileCopyDetails details ->
+            if (details.name.endsWith(".jar")) {
+                details.path = "/opt/myapp/apps/lib/" + details.name
+            }
+        }
     }
 
     from(configurations.myFiles) {
