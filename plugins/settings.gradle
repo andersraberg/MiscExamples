@@ -22,5 +22,5 @@ develocity {
 
 include 'example-plugin'
 include 'jacorb-plugin'
-include 'extended-application-plugin'
+include 'install-dist-plugin'
 

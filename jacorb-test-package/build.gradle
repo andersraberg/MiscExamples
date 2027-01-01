@@ -1,6 +1,9 @@
+import static se.anders_raberg.gradle_plugins.install_dist.InstallDistProducerPlugin.INSTALL_DIST_OUTGOING
+
 plugins {
     id 'java'
     id 'distribution'
+    id 'install-dist-consumer'
     alias(libs.plugins.ospackage)
 }
 
@@ -16,15 +19,8 @@ dependencies {
     myFiles configurations.optionalFiles.incoming.artifactView { lenient true }.files
 }
 
-configurations {
-    appDistribution {
-        canBeConsumed = false
-        canBeResolved = true
-    }
-}
-
 dependencies {
-    appDistribution project(path: ':jacorb-test-application', configuration: 'appDistribution')
+    installDistIncomingDependencies project(path: ':jacorb-test-application', configuration: INSTALL_DIST_OUTGOING)
 }
 
 tasks.register('myRpm', Rpm) {
@@ -34,7 +30,7 @@ tasks.register('myRpm', Rpm) {
 
     into '/opt/myapp'
 
-    from(configurations.appDistribution) {
+    from(configurations.installDistIncoming) {
         into 'apps'
         eachFile { FileCopyDetails details ->
             if (details.name.endsWith(".jar")) {
