@@ -1,18 +1,5 @@
 plugins {
-    id 'application'
-}
-
-configurations {
-    appDistribution {
-        canBeConsumed = true
-        canBeResolved = false
-    }
-}
-
-artifacts {
-    add('appDistribution', layout.buildDirectory.dir('install')) {
-        builtBy tasks.named('installDist')
-    }
+    id 'extended-application'
 }
 
 dependencies {
